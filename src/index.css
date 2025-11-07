@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen bg-radial-gradient font-barlow text-white;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .choice-button {
+    @apply relative h-32 w-32 cursor-pointer rounded-full transition-all duration-200 hover:scale-105 sm:h-40 sm:w-40;
+  }
+
+  .choice-button::before {
+    @apply absolute inset-0 rounded-full;
+    content: '';
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(0, 0, 0, 0.1)
+    );
+  }
+
+  .choice-button-rock {
+    @apply shadow-lg;
+    background: linear-gradient(
+      to bottom,
+      hsl(349, 71%, 52%),
+      hsl(349, 70%, 56%)
+    );
+    box-shadow: 0 8px 0 hsl(349, 70%, 40%);
+  }
+
+  .choice-button-paper {
+    @apply shadow-lg;
+    background: linear-gradient(
+      to bottom,
+      hsl(230, 89%, 62%),
+      hsl(230, 89%, 65%)
+    );
+    box-shadow: 0 8px 0 hsl(230, 89%, 45%);
+  }
+
+  .choice-button-scissors {
+    @apply shadow-lg;
+    background: linear-gradient(
+      to bottom,
+      hsl(39, 89%, 49%),
+      hsl(40, 84%, 53%)
+    );
+    box-shadow: 0 8px 0 hsl(40, 84%, 35%);
+  }
+
+  .choice-button-lizard {
+    @apply shadow-lg;
+    background: linear-gradient(
+      to bottom,
+      hsl(261, 73%, 60%),
+      hsl(261, 72%, 63%)
+    );
+    box-shadow: 0 8px 0 hsl(261, 72%, 45%);
+  }
+
+  .choice-button-spock {
+    @apply shadow-lg;
+    background: linear-gradient(
+      to bottom,
+      hsl(189, 59%, 53%),
+      hsl(189, 58%, 57%)
+    );
+    box-shadow: 0 8px 0 hsl(189, 58%, 40%);
+  }
+
+  .choice-button:active {
+    @apply translate-y-1 transform;
+    box-shadow: 0 4px 0;
+  }
+
+  .choice-inner {
+    @apply flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-inner sm:h-32 sm:w-32;
+    box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.15);
+  }
+}
